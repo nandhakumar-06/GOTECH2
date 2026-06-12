@@ -19,7 +19,7 @@ const checkoutSchema = z.object({
 type CheckoutForm = z.infer<typeof checkoutSchema>;
 type EmailStatus = 'sent' | 'missing-config' | 'failed';
 
-const hasEmailJsValue = (value: string | undefined) => {
+const hasEmailJsValue = (value: string | undefined): value is string => {
   return Boolean(value && value.trim() && !value.trim().startsWith('your_'));
 };
 
@@ -74,23 +74,23 @@ export default function CheckoutPage() {
             customer_zip: result.data.zip,
 
             item_1_name: items[0]?.name || "",
-            item_1_sku: String(items[0]?.id || ""),
-            item_1_quantity: String(items[0]?.quantity || ""),
-            item_1_price: String(items[0]?.price || ""),
+            item_1_sku: items[0] ? String(items[0].id) : "",
+            item_1_quantity: items[0] ? String(items[0].quantity) : "",
+            item_1_price: items[0] ? (items[0].price * items[0].quantity).toLocaleString('en-IN') : "",
 
             item_2_name: items[1]?.name || "",
-            item_2_sku: String(items[1]?.id || ""),
-            item_2_quantity: String(items[1]?.quantity || ""),
-            item_2_price: String(items[1]?.price || ""),
+            item_2_sku: items[1] ? String(items[1].id) : "",
+            item_2_quantity: items[1] ? String(items[1].quantity) : "",
+            item_2_price: items[1] ? (items[1].price * items[1].quantity).toLocaleString('en-IN') : "",
 
             item_3_name: items[2]?.name || "",
-            item_3_sku: String(items[2]?.id || ""),
-            item_3_quantity: String(items[2]?.quantity || ""),
-            item_3_price: String(items[2]?.price || ""),
+            item_3_sku: items[2] ? String(items[2].id) : "",
+            item_3_quantity: items[2] ? String(items[2].quantity) : "",
+            item_3_price: items[2] ? (items[2].price * items[2].quantity).toLocaleString('en-IN') : "",
 
-            order_subtotal: String(cartTotal),
+            order_subtotal: cartTotal.toLocaleString('en-IN'),
             order_tax: "0",
-            order_total: String(cartTotal),
+            order_total: cartTotal.toLocaleString('en-IN'),
           },
           {
             publicKey,

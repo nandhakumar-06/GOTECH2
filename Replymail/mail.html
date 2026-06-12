@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Confirmation – GOTECH</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #EDEBE5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #1a1a1a;
+            padding: 40px 16px;
+        }
+
+        .wrapper {
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* ── Header / Nav bar ── */
+        .header {
+            background-color: #ffffff;
+            border-radius: 14px 14px 0 0;
+            padding: 20px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e8e5df;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #1a1a1a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #444;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* ── Security banner ── */
+        .security-bar {
+            background-color: #f5f3ee;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            color: #666;
+            border-left: 1px solid #e0ddd6;
+            border-right: 1px solid #e0ddd6;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            background: linear-gradient(135deg, #8B1A4A 0%, #6B1238 100%);
+            padding: 36px 32px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero .checkmark {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            font-size: 24px;
+        }
+
+        .hero h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            opacity: 0.85;
+            line-height: 1.5;
+        }
+
+        /* ── Main card body ── */
+        .card {
+            background: #ffffff;
+            padding: 32px;
+        }
+
+        /* Section headings */
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #8B1A4A;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0eae8;
+        }
+
+        /* ── Customer Details ── */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .detail-item {
+            background: #f8f7f4;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .detail-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+            line-height: 1.4;
+        }
+
+        /* ── Order Summary ── */
+        .order-summary {
+            margin-bottom: 24px;
+        }
+
+        /* ── Order items table header ── */
+        .order-items-header {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #f8f7f4;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 0;
+        }
+
+        .order-items-header span {
+            font-size: 11px;
+            font-weight: 700;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .order-items-header .col-qty {
+            text-align: center;
+        }
+
+        .order-items-header .col-price {
+            text-align: right;
+        }
+
+        /* ── Individual product row ── */
+        .order-item {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 8px;
+            align-items: center;
+            padding: 14px 12px;
+            border-bottom: 1px solid #f0eae8;
+            background: #fff;
+        }
+
+        .order-item:last-of-type {
+            border-bottom: none;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .item-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .item-icon {
+            width: 36px;
+            height: 36px;
+            background: #f0eae8;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .item-meta {
+            min-width: 0;
+        }
+
+        .item-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        .item-sku {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 2px;
+        }
+
+        .item-qty {
+            background: #8B1A4A;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 6px;
+            padding: 4px 10px;
+            white-space: nowrap;
+            text-align: center;
+            min-width: 36px;
+        }
+
+        .item-price {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        /* ── Order items outer border ── */
+        .order-items-wrap {
+            border: 1px solid #f0eae8;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        /* ── Totals ── */
+        .totals-table {
+            background: #f8f7f4;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-top: 8px;
+        }
+
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .totals-row.shipping .value {
+            color: #2a8a4a;
+            font-weight: 600;
+        }
+
+        .totals-row.grand-total {
+            border-top: 2px solid #e0ddd6;
+            margin-top: 8px;
+            padding-top: 14px;
+            font-size: 17px;
+            font-weight: 800;
+            color: #1a1a1a;
+        }
+
+        /* ── Security badge ── */
+        .security-badge {
+            background: #f8f7f4;
+            border: 1px solid #e8e5df;
+            border-radius: 10px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .badge-icon {
+            font-size: 20px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .badge-text {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* ── CTA Button ── */
+        .cta-wrap {
+            text-align: center;
+            margin-top: 28px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #8B1A4A;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 15px 48px;
+            border-radius: 50px;
+            letter-spacing: 0.2px;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            background: #1a1a1a;
+            border-radius: 0 0 14px 14px;
+            padding: 28px 32px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+            margin-bottom: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            list-style: none;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links li a {
+            text-decoration: none;
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        .footer-note {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ══════════════════════════════════════
+       RESPONSIVE — Tablet (max 600px)
+    ══════════════════════════════════════ */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 8px;
+            }
+
+            .header {
+                padding: 16px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                border-radius: 12px 12px 0 0;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .hero {
+                padding: 28px 20px;
+            }
+
+            .hero h1 {
+                font-size: 20px;
+            }
+
+            .card {
+                padding: 20px 16px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .detail-item.full-width {
+                grid-column: 1;
+            }
+
+            .order-items-header {
+                display: none;
+                /* hide table header on small screens */
+            }
+
+            .order-item {
+                grid-template-columns: 1fr auto;
+                grid-template-rows: auto auto;
+                gap: 6px;
+                padding: 12px 10px;
+            }
+
+            .item-info {
+                grid-column: 1 / -1;
+            }
+
+            .item-qty {
+                justify-self: start;
+            }
+
+            .item-price {
+                justify-self: end;
+            }
+
+            .totals-table {
+                padding: 14px 14px;
+            }
+
+            .cta-btn {
+                padding: 14px 32px;
+                font-size: 14px;
+                display: block;
+                text-align: center;
+            }
+
+            .footer {
+                padding: 22px 16px;
+                border-radius: 0 0 12px 12px;
+            }
+
+            .footer-links {
+                gap: 12px;
+            }
+        }
+
+        /* ══════════════════════════════════════
+       RESPONSIVE — Mobile (max 400px)
+    ══════════════════════════════════════ */
+        @media (max-width: 400px) {
+            body {
+                padding: 12px 4px;
+            }
+
+            .header {
+                padding: 14px 14px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .nav-links li a {
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 22px 14px;
+            }
+
+            .hero h1 {
+                font-size: 18px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .card {
+                padding: 16px 12px;
+            }
+
+            .section-title {
+                font-size: 11px;
+            }
+
+            .item-name {
+                font-size: 13px;
+            }
+
+            .item-price {
+                font-size: 13px;
+            }
+
+            .totals-row {
+                font-size: 13px;
+            }
+
+            .totals-row.grand-total {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">GOTECH</div>
+            <ul class="nav-links">
+                <li><a href="#">Phones</a></li>
+                <li><a href="#">Laptops</a></li>
+                <li><a href="#">Smartwatches</a></li>
+            </ul>
+        </div>
+
+        <!-- Security banner -->
+        <div class="security-bar">
+            🔒&nbsp; Your connection is encrypted and your data is protected.
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div class="checkmark">✓</div>
+            <h1>Order Confirmed!</h1>
+            <p>
+                Hi <strong>{{customer_name}}</strong>, thank you for your purchase.<br />
+                We've received your order and it's now being processed.
+            </p>
+        </div>
+
+        <!-- Card body -->
+        <div class="card">
+
+            <!-- ── Customer Details ── -->
+            <div class="section-title">Shipping Information</div>
+            <div class="details-grid">
+
+                <div class="detail-item full-width">
+                    <div class="detail-label">Email Address</div>
+                    <div class="detail-value">{{customer_email}}</div>
+                </div>
+
+                <div class="detail-item full-width">
+                    <div class="detail-label">Full Name</div>
+                    <div class="detail-value">{{customer_name}}</div>
+                </div>
+
+                <div class="detail-item full-width">
+                    <div class="detail-label">Address</div>
+                    <div class="detail-value">{{customer_address}}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">City</div>
+                    <div class="detail-value">{{customer_city}}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">ZIP Code</div>
+                    <div class="detail-value">{{customer_zip}}</div>
+                </div>
+
+            </div>
+
+            <!-- ── Order Summary ── -->
+            <div class="section-title">Order Summary</div>
+            <div class="order-summary">
+
+                <!-- Column headers (hidden on mobile) -->
+                <div class="order-items-header">
+                    <span class="col-product">Product</span>
+                    <span class="col-qty">Qty</span>
+                    <span class="col-price">Price</span>
+                </div>
+
+                <!-- Multi-product rows wrapped in a bordered container -->
+                <div class="order-items-wrap">
+
+                    <!-- ─ Product 1 ─ -->
+                    <div class="order-item">
+                        <div class="item-info">
+                            <div class="item-icon">📱</div>
+                            <div class="item-meta">
+                                <div class="item-name">{{item_1_name}}</div>
+                                <div class="item-sku">SKU: {{item_1_sku}}</div>
+                            </div>
+                        </div>
+                        <span class="item-qty">{{item_1_quantity}}x</span>
+                        <span class="item-price">₹{{item_1_price}}</span>
+                    </div>
+
+                    <!-- ─ Product 2 ─ -->
+                    <div class="order-item">
+                        <div class="item-info">
+                            <div class="item-icon">💻</div>
+                            <div class="item-meta">
+                                <div class="item-name">{{item_2_name}}</div>
+                                <div class="item-sku">SKU: {{item_2_sku}}</div>
+                            </div>
+                        </div>
+                        <span class="item-qty">{{item_2_quantity}}x</span>
+                        <span class="item-price">₹{{item_2_price}}</span>
+                    </div>
+
+                    <!-- ─ Product 3 ─ -->
+                    <div class="order-item">
+                        <div class="item-info">
+                            <div class="item-icon">⌚</div>
+                            <div class="item-meta">
+                                <div class="item-name">{{item_3_name}}</div>
+                                <div class="item-sku">SKU: {{item_3_sku}}</div>
+                            </div>
+                        </div>
+                        <span class="item-qty">{{item_3_quantity}}x</span>
+                        <span class="item-price">₹{{item_3_price}}</span>
+                    </div>
+
+                    <!--
+            Add more products by copying a <div class="order-item"> block above.
+            Variables follow the same pattern:
+              {{item_4_name}}, {{item_4_sku}}, {{item_4_quantity}}, {{item_4_price}}
+          -->
+
+                </div><!-- /order-items-wrap -->
+            </div><!-- /order-summary -->
+
+            <!-- Totals -->
+            <div class="totals-table">
+                <div class="totals-row">
+                    <span>Subtotal</span>
+                    <span class="value">₹{{order_subtotal}}</span>
+                </div>
+                <div class="totals-row shipping">
+                    <span>Shipping</span>
+                    <span class="value">Free</span>
+                </div>
+                <div class="totals-row">
+                    <span>Estimated Tax</span>
+                    <span class="value">₹{{order_tax}}</span>
+                </div>
+                <div class="totals-row grand-total">
+                    <span>Total</span>
+                    <span>₹{{order_total}}</span>
+                </div>
+            </div>
+
+            <!-- Security badge -->
+            <div class="security-badge">
+                <div class="badge-icon">🛡️</div>
+                <div class="badge-text">
+                    This transaction is securely processed. We do not store your payment information on our servers.
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-wrap">
+                <a href="#" class="cta-btn">Track My Order</a>
+            </div>
+
+        </div><!-- /card -->
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-logo">GOTECH</div>
+            <ul class="footer-links">
+                <li><a href="#">Phones</a></li>
+                <li><a href="#">Laptops</a></li>
+                <li><a href="#">Smartwatches</a></li>
+                <li><a href="#">Support</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+            <p class="footer-note">
+                © 2026 GOTECH. All rights reserved.<br />
+                You received this email because you placed an order on gotech.store.<br />
+                Questions? Reply to this email or contact our support team.
+            </p>
+        </div>
+
+    </div>
+</body>
+
+</html>
