@@ -4,10 +4,16 @@ import React from 'react';
 import { Button } from '@/components/ui/Button';
 import { useCart } from '@/context/CartContext';
 import { Product } from '@/lib/data';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export function AddToCartButton({ product }: { product: Product }) {
   const { addToCart } = useCart();
+  const router = useRouter();
+
+  const handleBuyNow = () => {
+    addToCart(product, false);
+    router.push('/checkout');
+  };
 
   return (
     <div className="flex gap-4 mb-12">
@@ -18,11 +24,14 @@ export function AddToCartButton({ product }: { product: Product }) {
       >
         Add to Bag
       </Button>
-      <Link href="/checkout">
-        <Button variant="secondary" size="lg" className="px-8 rounded-full">
-          Buy Now
-        </Button>
-      </Link>
+      <Button 
+        onClick={handleBuyNow}
+        variant="secondary" 
+        size="lg" 
+        className="px-8 rounded-full"
+      >
+        Buy Now
+      </Button>
     </div>
   );
 }
