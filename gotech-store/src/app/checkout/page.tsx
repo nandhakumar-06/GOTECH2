@@ -52,7 +52,52 @@ export default function CheckoutPage() {
       return;
     }
 
-    const orderItems = cart.map(i => `${i.quantity}x ${i.name}`).join(', ');
+    const orderId = `ORD-${Date.now().toString().slice(-8)}`;
+
+    // Generate dynamic inline-styled HTML for all order items in the cart
+    const orderItemsHtml = cart.map(item => {
+      const nameLower = item.name.toLowerCase();
+      let emoji = "📦";
+      if (nameLower.includes("laptop") || nameLower.includes("macbook") || nameLower.includes("computer") || nameLower.includes("book")) {
+        emoji = "💻";
+      } else if (nameLower.includes("phone") || nameLower.includes("iphone") || nameLower.includes("pixel") || nameLower.includes("mobile")) {
+        emoji = "📱";
+      } else if (nameLower.includes("watch") || nameLower.includes("band") || nameLower.includes("fitbit")) {
+        emoji = "⌚";
+      }
+
+      return `
+<table cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color: #ffffff; border: 1px solid #E4DEDB; border-radius: 12px; margin-bottom: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; border-collapse: separate; width: 100%;">
+  <tr>
+    <td style="padding: 16px 20px; vertical-align: middle;">
+      <table cellpadding="0" cellspacing="0" border="0" width="100%" style="width: 100%;">
+        <tr>
+          <!-- Icon Column -->
+          <td width="48" style="vertical-align: middle; width: 48px;">
+            <div style="width: 44px; height: 44px; background-color: #FAF9F6; border: 1px solid #E4DEDB; border-radius: 10px; text-align: center; line-height: 44px; font-size: 20px;">
+              ${emoji}
+            </div>
+          </td>
+          <!-- Details Column -->
+          <td style="padding-left: 14px; vertical-align: middle; text-align: left;">
+            <div style="font-size: 14px; font-weight: 600; color: #211F1D; line-height: 1.3;">${item.name}</div>
+            <div style="font-size: 11px; color: #65625F; margin-top: 2px;">SKU: ${item.id}</div>
+          </td>
+          <!-- Quantity Column -->
+          <td width="60" style="vertical-align: middle; text-align: right; padding-right: 12px; width: 60px;">
+            <span style="background-color: #8B004A; color: #ffffff; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 4px 10px; white-space: nowrap; display: inline-block;">${item.quantity}x</span>
+          </td>
+          <!-- Price Column -->
+          <td width="90" style="vertical-align: middle; text-align: right; width: 90px;">
+            <span style="font-size: 14px; font-weight: 700; color: #211F1D; white-space: nowrap;">₹${(item.price * item.quantity).toLocaleString('en-IN')}</span>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+      `.trim();
+    }).join('\n');
 
     // EmailJS Integration for Order Automation
     try {
@@ -61,33 +106,17 @@ export default function CheckoutPage() {
       const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
       if (hasEmailJsValue(serviceId) && hasEmailJsValue(templateId) && hasEmailJsValue(publicKey)) {
-        const items = cart;
-
         await emailjs.send(
           serviceId,
           templateId,
           {
+            order_id: orderId,
             customer_name: result.data.name,
             customer_email: result.data.email,
             customer_address: result.data.address,
             customer_city: result.data.city,
             customer_zip: result.data.zip,
-
-            item_1_name: items[0]?.name || "",
-            item_1_sku: items[0] ? String(items[0].id) : "",
-            item_1_quantity: items[0] ? String(items[0].quantity) : "",
-            item_1_price: items[0] ? (items[0].price * items[0].quantity).toLocaleString('en-IN') : "",
-
-            item_2_name: items[1]?.name || "",
-            item_2_sku: items[1] ? String(items[1].id) : "",
-            item_2_quantity: items[1] ? String(items[1].quantity) : "",
-            item_2_price: items[1] ? (items[1].price * items[1].quantity).toLocaleString('en-IN') : "",
-
-            item_3_name: items[2]?.name || "",
-            item_3_sku: items[2] ? String(items[2].id) : "",
-            item_3_quantity: items[2] ? String(items[2].quantity) : "",
-            item_3_price: items[2] ? (items[2].price * items[2].quantity).toLocaleString('en-IN') : "",
-
+            order_items: orderItemsHtml,
             order_subtotal: cartTotal.toLocaleString('en-IN'),
             order_tax: "0",
             order_total: cartTotal.toLocaleString('en-IN'),
